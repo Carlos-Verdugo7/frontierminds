@@ -14,7 +14,7 @@ const official = {
   bill: 'https://www.govinfo.gov/app/details/BILLS-119hr1589ih',
   resolution: 'https://www.govinfo.gov/app/details/BILLS-119hres1414ih',
   actions: 'https://www.congress.gov/bill/119th-congress/house-bill/1589/all-actions',
-  rules: 'https://rules.house.gov/sites/evo-subsites/rules.house.gov/files/documents/houserules119thupdated.pdf',
+  rules: 'https://www.govinfo.gov/content/pkg/HMAN-119/html/HMAN-119-pg716.htm',
   representative: 'https://www.house.gov/representatives/find-your-representative',
   legal: 'https://egov.uscis.gov/office-locator/agencies',
 };
