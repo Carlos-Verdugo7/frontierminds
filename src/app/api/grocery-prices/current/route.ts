@@ -3,7 +3,8 @@ import {published,current,localDate,lastUpdated,comparable} from '@/lib/grocery/
 export const revalidate=300;
 export async function GET(req:NextRequest){
  const r=await published();
- const headers={'Cache-Control':'public, s-maxage=300, stale-while-revalidate=300',
+ // The shared, tagged data cache handles caching and publication invalidation.
+ const headers={'Cache-Control':'public, max-age=0, must-revalidate',
   'Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'};
  if(!r.ready)return NextResponse.json({status:'unconfigured',prices:[]},{status:503,headers});
  if(r.error)return NextResponse.json({status:'unavailable',error:r.error},{status:503,headers});

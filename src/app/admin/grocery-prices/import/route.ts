@@ -2,6 +2,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {currentAdmin,sameOrigin,adminHeaders} from '@/lib/grocery/admin';
 import {csvRows,jsonRows,validateJoin} from '@/lib/grocery/csv';
 import {request} from '@/lib/grocery/data';
+import {refreshPublishedGroceries} from '@/lib/grocery/cache';
 export async function POST(req:NextRequest){
  if(!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403,headers:adminHeaders});
  const token=await currentAdmin();
@@ -25,6 +26,7 @@ export async function POST(req:NextRequest){
    bearer:token,body:{p_snapshot_date:date,p_prices:jsonRows(prices,'prices'),
    p_stores:jsonRows(stores,'stores'),
    p_replace_published:form?.get('replace_published')==='on'}});
+  if(r.ok)refreshPublishedGroceries();
   return NextResponse.redirect(new URL('/admin/grocery-prices?'+
    (r.ok?'success=import':'error=database'),req.url),303);
  }catch(e){

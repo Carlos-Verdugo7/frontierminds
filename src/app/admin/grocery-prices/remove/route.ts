@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {currentAdmin,sameOrigin,adminHeaders} from '@/lib/grocery/admin';
 import {request} from '@/lib/grocery/data';
+import {refreshPublishedGroceries} from '@/lib/grocery/cache';
 export async function POST(req:NextRequest){
  if(!sameOrigin(req))return NextResponse.json({error:'Invalid origin'},{status:403,headers:adminHeaders});
  const token=await currentAdmin();
@@ -13,6 +14,7 @@ export async function POST(req:NextRequest){
  const r=await request('/rest/v1/rpc/grocery_remove_csv_price',{method:'POST',
   bearer:token,body:{p_batch_id:batch,p_price_row_id:Number(id),
   p_allow_published:f?.get('allow_published')==='yes'}});
+ if(r.ok)refreshPublishedGroceries();
  return NextResponse.redirect(new URL('/admin/grocery-prices?'+
  (r.ok?'success=remove':'error=database'),req.url),303);
 }

@@ -23,7 +23,7 @@ export default async function IntelligenceAdmin({searchParams}:PageProps){
  </div></main>;
 }
 async function ResearchBody({chain,product}:{chain:string;product:string}){
- const r=await published();
+ const r=await published({fresh:true});
  if(r.error||!r.ready)return <p className={styles.error}>No es posible cargar las observaciones. {r.error}</p>;
  const evidence=fromPublished(r.offers);
  const profile=profileEvidence(evidence,localDate());
