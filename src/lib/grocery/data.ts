@@ -23,7 +23,8 @@ export function config(){
  if(!url||!key)return null;
  try{const u=new URL(url);return u.protocol==='https:'&&u.hostname.endsWith('.supabase.co')?{url:u.origin,key}:null}catch{return null}
 }
-export async function request(path:string,options:{method?:'GET'|'POST';body?:unknown;bearer?:string;fresh?:boolean}={}){
+export const PUBLISHED_GROCERY_TAG='published-grocery-prices';
+export async function request(path:string,options:{method?:'GET'|'POST';body?:unknown;bearer?:string;fresh?:boolean;tags?:string[]}={}){
  const c=config();if(!c)return {ok:false,status:503,data:null as unknown};
  const headers:Record<string,string>={apikey:c.key,Accept:'application/json'};
  if(options.bearer)headers.Authorization='Bearer '+options.bearer;
@@ -31,7 +32,7 @@ export async function request(path:string,options:{method?:'GET'|'POST';body?:un
  try{
   const r=await fetch(c.url+path,{method:options.method||'GET',headers,
    body:options.body===undefined?undefined:JSON.stringify(options.body),
-   ...(options.method==='POST'||options.fresh||options.bearer?{cache:'no-store' as const}:{next:{revalidate:300}}),
+   ...(options.method==='POST'||options.fresh||options.bearer?{cache:'no-store' as const}:{next:{revalidate:300,tags:options.tags}}),
    signal:AbortSignal.timeout(12000)});
   return {ok:r.ok,status:r.status,data:await r.json().catch(()=>null) as unknown};
  }catch{return {ok:false,status:503,data:null as unknown}}
@@ -74,11 +75,12 @@ function validRow(o:unknown):o is GroceryOffer{
  typeof x.store_location_id==='number'&&typeof x.item_en==='string'&&
  (x.palm_beach_county==='yes'||x.palm_beach_county==='no');
 }
-export async function published(){
+export async function published(options:{fresh?:boolean}={}){
  if(!config())return {ready:false,offers:[] as Offer[],error:null as string|null};
  const all:Offer[]=[];
  for(let offset=0;offset<30000;offset+=1000){
-  const result=await request('/rest/v1/grocery_csv_public_prices?select=*&order=snapshot_date.desc,price_row_id.asc,store_location_id.asc&limit=1000&offset='+offset);
+  const result=await request('/rest/v1/grocery_csv_public_prices?select=*&order=snapshot_date.desc,price_row_id.asc,store_location_id.asc&limit=1000&offset='+offset,
+   {fresh:options.fresh,tags:[PUBLISHED_GROCERY_TAG]});
   if(!result.ok||!Array.isArray(result.data))
    return {ready:true,offers:[] as Offer[],error:'No se pudieron cargar los precios. Comprueba las migraciones de Supabase.'};
   all.push(...result.data.filter(validRow).map(asOffer));
