@@ -1,6 +1,7 @@
 import type {MetadataRoute} from 'next';
 import {guideIndex} from '@/lib/guide-index';
-import {published,weeks,storeUrl,itemUrl,defaultCounty,comparable} from '@/lib/grocery/data';
+import {published,weeks,storeUrl,itemUrl,defaultCounty,comparable,localDate} from '@/lib/grocery/data';
+import {mealLists} from '@/lib/grocery/meal-lists';
 export const revalidate=300;
 const host='https://www.frontierminds.io';
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
@@ -13,9 +14,11 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
   if(comparable(o))paths.add(itemUrl(o));
  }
  for(const date of weeks(publicOffers))paths.add('/comunidad/precios/archivo/'+date);
- return [...paths].filter(p=>p.startsWith('/')&&!p.includes('?')).map(url=>({
+ const meals = mealLists(publicOffers,localDate()).filter(list=>list.status==='current');
+ const standard: MetadataRoute.Sitemap = [...paths].filter(p=>p.startsWith('/')&&!p.includes('?')).map(url=>({
   url:host+url,lastModified:new Date(),
   changeFrequency:url.startsWith('/comunidad/precios')?'weekly':'monthly',
   priority:url==='/comunidad/precios'?0.9:0.5,
  }));
+ return standard.concat(meals.map(list=>({url:list.url,changeFrequency:'weekly',priority:0.7})));
 }

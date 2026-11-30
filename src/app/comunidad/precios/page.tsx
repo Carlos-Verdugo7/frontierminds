@@ -3,13 +3,15 @@ import {comparisonNameEs} from '@/lib/grocery/i18n';
 import GroceryFeedback from '@/components/grocery/GroceryFeedback';
 import Link from 'next/link';
 import type {Metadata} from 'next';
+import {safeJson} from '@/lib/grocery/seo';
+import {site} from '@/lib/grocery/public-links';
 import {published,current,compareOffers,defaultCounty,latestSnapshot,latestSourceRows,sourceLocationKey,weeks,fmt,localDate,lastUpdated,storeUrl} from '@/lib/grocery/data';
 import styles from '@/components/grocery/grocery.module.css';
 export const revalidate=300;
 export const metadata:Metadata={
  title:'Precios de carne y supermercado en Palm Beach County | FrontierMinds',
  description:'Compara precios semanales anunciados por supermercado, usando precios normalizados, fechas, condiciones de membresía y anuncios originales.',
- alternates:{canonical:'https://www.frontierminds.io/comunidad/precios'}
+ alternates:{canonical:site+'/comunidad/precios',types:{'application/json':'/api/grocery-prices/current'}}
 };
 export default async function GroceryHome(){
  const result=await published();
@@ -26,7 +28,7 @@ export default async function GroceryHome(){
    <p className={styles.eyebrow}>PRECIOS DE LA SEMANA · PALM BEACH COUNTY</p>
    <h1>Compara precios de supermercado cerca de ti.</h1>
    <p>Datos de anuncios semanales con fuente y fechas. Las comparaciones usan el precio por unidad del archivo y muestran diferencias de marca, grado y tamaño.</p>
-   <div className={styles.links}><Link href="/comunidad/precios/buscar">Buscar y filtrar precios</Link><Link href="/comunidad/precios/archivo">Archivo de precios</Link><Link href="/comunidad/precios/inteligencia">Cómo investigamos los precios</Link></div>
+   <div className={styles.links}><Link href="/comunidad/precios/tengo-10">Tengo $10 · Listas para una comida</Link><Link href="/comunidad/precios/buscar">Buscar y filtrar precios</Link><Link href="/comunidad/precios/archivo">Archivo de precios</Link><Link href="/comunidad/precios/inteligencia">Cómo investigamos los precios</Link></div>
   </div><aside className={styles.heroBox}><strong>Información verificable</strong>
    <p>Mostramos solo sucursales marcadas como Palm Beach County. Las promociones dependen de la tienda y pueden requerir condiciones adicionales.</p>
   </aside></header>
@@ -45,5 +47,13 @@ export default async function GroceryHome(){
   </section>
   <section className={styles.section}><h2>Semanas archivadas</h2><div className={styles.links}>{archive.map(date=><Link key={date} href={'/comunidad/precios/archivo/'+date}>{fmt(date)}</Link>)}</div></section>
   <p className={styles.small}>Fuente: anuncios aportados y fechados, no inventario en tiempo real. Confirma disponibilidad, límites de cantidad y precios definitivos con el establecimiento.</p>
+ <p className={styles.links}><a href="/api/grocery-prices/current">Descargar precios vigentes en JSON</a></p>
+ {active.length>0 && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson({
+   '@context':'https://schema.org','@type':'Dataset',name:'Ofertas vigentes de supermercado en Palm Beach County',
+   description:'Precios de anuncios de supermercado por sucursal, con fechas de vigencia, precios por unidad, condiciones de promoción y referencias al folleto.',
+   url:site+'/comunidad/precios',inLanguage:'es',creator:{'@type':'Organization',name:'FrontierMinds',url:site},
+   spatialCoverage:{'@type':'Place',name:'Palm Beach County, Florida, US'},
+   distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:site+'/api/grocery-prices/current'},
+ })}}/>}
  <GroceryFeedback section="home" contextSlug={null}/></div></main>;
 }

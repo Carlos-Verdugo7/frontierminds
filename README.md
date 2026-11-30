@@ -98,3 +98,11 @@ rows and preserve the original 482. Deploying code does not import these files;
 use the authenticated editor to stage, inspect and publish them. See
 [research details](research/market-intelligence/README.md) for reproducibility,
 validation, matching limitations and the import sequence.
+
+### Tengo $10 · public grocery lists
+
+`/comunidad/precios/tengo-10` serves Spanish shopping lists with city, budget and pantry filters. Each dated list has a canonical HTML page, quantities, advertised prices, participating branches and flyer references. WhatsApp links and printing use the displayed list.
+
+Agents can GET `/api/grocery-prices/tengo-10` for current lists, or pass `?lista=<id>` for a dated edition and its current or archived status. Amounts ending in `_cents` are USD cents. The feed gives the full advertised subtotal before pantry adjustments. Each list's `url` is the citation page; each store's `source_page` is the corresponding published branch archive. `/api/grocery-prices/current` also includes the source page, date, promotion notes and normalized unit-price definition. The grocery home page and XML sitemap link to the HTML content.
+
+The reviewed ingredient selections live in `src/lib/grocery/meal-catalog.ts`. A new published flyer can qualify automatically when all reviewed products, sizes, units and conditions still match at the same branch and the full subtotal is at most $10. Review changed descriptions or conditions against the flyer before editing the catalog. Older links remain labeled as archived after expiration or replacement. Run `node --test tests/grocery-meals.test.cjs` for the price, completeness and expiration checks.

@@ -13,7 +13,8 @@ function load(relative,mocks){
  }}).outputText;
  const mod=new Module(file,module);mod.filename=file;
  mod.paths=Module._nodeModulePaths(path.dirname(file));
- mod.require=name=>Object.hasOwn(mocks,name)?mocks[name]:require(name);
+ const requireFromFile=mod.require.bind(mod);
+ mod.require=name=>Object.hasOwn(mocks,name)?mocks[name]:requireFromFile(name);
  mod._compile(code,file);return mod.exports;
 }
 
