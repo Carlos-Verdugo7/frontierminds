@@ -82,3 +82,19 @@ Progress saves in the current browser, separately for each course. It does not s
 
 See [PROGRESS.md](PROGRESS.md) for current coverage, scope, and remaining work.
 
+
+## Historical grocery analysis
+
+`/admin/grocery-prices/inteligencia` provides protected, descriptive historical
+price changes with supermarket/product filters, source links, offer validity,
+unit prices, percentage changes and shared store coverage. Exact product and
+promotion conditions must match; duplicated flyers do not increase evidence.
+`/comunidad/precios/inteligencia` explains the research to the community.
+
+Current listings and the store directory select the latest snapshot per flyer
+and physical location, allowing partial historical batches without hiding other
+supermarkets. The five prepared batches in `data/grocery/history/` add 390 source
+rows and preserve the original 482. Deploying code does not import these files;
+use the authenticated editor to stage, inspect and publish them. See
+[research details](research/market-intelligence/README.md) for reproducibility,
+validation, matching limitations and the import sequence.

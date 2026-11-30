@@ -1,0 +1,7 @@
+id,chain,flyer_id,store_number,address,city,state,zip,phone,hours_mon_sat,hours_sun,palm_beach_county
+9,El Bodegon,BOD,1,4704 Forest Hill Blvd.,West Palm Beach,FL,33415,(561) 967-2121,8:00 AM-8:00 PM,8:00 AM-8:00 PM,yes
+10,El Bodegon,BOD,2,6128 South Congress Ave.,Lantana,FL,33463,(561) 967-7273,8:00 AM-8:00 PM,8:00 AM-8:00 PM,yes
+11,El Bodegon,BOD,4,4481 Lake Worth Rd.,Lake Worth,FL,33461,(561) 967-2177,8:00 AM-8:00 PM,8:00 AM-8:00 PM,yes
+12,El Bodegon,BOD,5,1910 Lake Worth Rd.,Lake Worth,FL,33461,(561) 967-6999,8:00 AM-9:00 PM,8:00 AM-9:00 PM,yes
+13,El Bodegon,BOD,6,6356 Forest Hills Blvd.,Greenacres,FL,33414,(561) 967-7300,8:00 AM-8:00 PM,8:00 AM-8:00 PM,yes
+14,El Bodegon,BOD,7,10201 Southern Blvd.,Royal Palm Beach,FL,33411,(561) 609-3000,8:00 AM-8:00 PM,8:00 AM-8:00 PM,yes

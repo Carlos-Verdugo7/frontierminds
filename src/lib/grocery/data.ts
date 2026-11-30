@@ -1,4 +1,6 @@
 import 'server-only';
+import {currentSourceRows} from './selection';
+export {latestSourceRows,sourceLocationKey} from './selection';
 
 export interface GroceryOffer {
   id:string; batch_id:string; snapshot_date:string; last_updated:string; published_at:string;
@@ -104,7 +106,7 @@ export function latestSnapshot(offers:Offer[]){
 }
 export function current(offers:Offer[],now:Date=new Date(),county:'yes'|'all'='yes'){
  const day=parts(now);
- return latestSnapshot(defaultCounty(offers,county)).filter(o=>o.valid_from<=day&&o.valid_to>=day);
+ return currentSourceRows(offers,day,county);
 }
 export function compareOffers(offers:Offer[]){
  return offers.filter(comparable).sort((a,b)=>

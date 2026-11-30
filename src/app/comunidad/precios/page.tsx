@@ -3,8 +3,7 @@ import {comparisonNameEs} from '@/lib/grocery/i18n';
 import GroceryFeedback from '@/components/grocery/GroceryFeedback';
 import Link from 'next/link';
 import type {Metadata} from 'next';
-import {published,current,compareOffers,defaultCounty,latestSnapshot,weeks,fmt,localDate,lastUpdated,storeUrl} from '@/lib/grocery/data';
-import PriceTable from '@/components/grocery/PriceTable';
+import {published,current,compareOffers,defaultCounty,latestSnapshot,latestSourceRows,sourceLocationKey,weeks,fmt,localDate,lastUpdated,storeUrl} from '@/lib/grocery/data';
 import styles from '@/components/grocery/grocery.module.css';
 export const revalidate=300;
 export const metadata:Metadata={
@@ -19,7 +18,7 @@ export default async function GroceryHome(){
  const active=current(result.offers);
  const comparable=compareOffers(active);
  const items=[...new Map(comparable.map(o=>[o.item_slug,o])).values()].sort((a,b)=>comparisonNameEs(a.compare_item).localeCompare(comparisonNameEs(b.compare_item),'es'));
- const stores=[...new Map(latest.map(o=>[o.store_slug,o])).values()].sort((a,b)=>a.chain.localeCompare(b.chain)||a.city.localeCompare(b.city));
+ const stores=[...new Map(defaultCounty(latestSourceRows(result.offers,localDate())).map(o=>[sourceLocationKey(o),o])).values()].sort((a,b)=>a.chain.localeCompare(b.chain)||a.city.localeCompare(b.city));
  const archive=weeks(county);
  return <main className={styles.main} lang="es"><GroceryActivityTracker section="home"/><div className={styles.container}>
   <div className={styles.breadcrumb}><Link href="/comunidad">Comunidad</Link><span>›</span><span>Precios semanales</span></div>
@@ -27,7 +26,7 @@ export default async function GroceryHome(){
    <p className={styles.eyebrow}>PRECIOS DE LA SEMANA · PALM BEACH COUNTY</p>
    <h1>Compara precios de supermercado cerca de ti.</h1>
    <p>Datos de anuncios semanales con fuente y fechas. Las comparaciones usan el precio por unidad del archivo y muestran diferencias de marca, grado y tamaño.</p>
-   <div className={styles.links}><Link href="/comunidad/precios/buscar">Buscar y filtrar precios</Link><Link href="/comunidad/precios/archivo">Archivo de precios</Link></div>
+   <div className={styles.links}><Link href="/comunidad/precios/buscar">Buscar y filtrar precios</Link><Link href="/comunidad/precios/archivo">Archivo de precios</Link><Link href="/comunidad/precios/inteligencia">Cómo investigamos los precios</Link></div>
   </div><aside className={styles.heroBox}><strong>Información verificable</strong>
    <p>Mostramos solo sucursales marcadas como Palm Beach County. Las promociones dependen de la tienda y pueden requerir condiciones adicionales.</p>
   </aside></header>
@@ -41,7 +40,7 @@ export default async function GroceryHome(){
   </section>
   <section className={styles.section}><h2>Tiendas y sus anuncios</h2>
    <p className={styles.muted}>Todas las ofertas, incluidas las que no son comparables, se encuentran en la página de cada sucursal.</p>
-   <div className={styles.cards}>{stores.map(o=><Link key={o.store_slug} className={styles.card} href={storeUrl(o)}><strong>{o.chain}{o.store_number?' #'+o.store_number:''}</strong><small>{o.address}, {o.city} {o.zip}</small></Link>)}</div>
+   <div className={styles.cards}>{stores.map(o=><Link key={sourceLocationKey(o)} className={styles.card} href={storeUrl(o)}><strong>{o.chain}{o.store_number?' #'+o.store_number:''}</strong><small>{o.address}, {o.city} {o.zip}</small></Link>)}</div>
    {!stores.length&&<p className={styles.muted}>Todavía no hay sucursales publicadas.</p>}
   </section>
   <section className={styles.section}><h2>Semanas archivadas</h2><div className={styles.links}>{archive.map(date=><Link key={date} href={'/comunidad/precios/archivo/'+date}>{fmt(date)}</Link>)}</div></section>

@@ -1,0 +1,58 @@
+{
+  "source_archive_sha256": "8111b3b95cd52831e8609935d968e3c1326250371567a92c11129c281abde6cc",
+  "backfill_source_rows": 390,
+  "historical_source_rows": 872,
+  "already_represented_source_editions": 5,
+  "snapshots": [
+    {
+      "snapshot_date": "2026-10-30",
+      "prices": 99,
+      "stores": 6,
+      "compare_items": 29,
+      "published_date_after_valid_from": 99,
+      "expanded_rows": 594,
+      "price_file_sha256": "1ef38eae145f6611973397a6f7013cb8372d5dd2925a2b65c5101c74e464ec4e",
+      "store_file_sha256": "767bc2257564d2ddae460fad03e5c6b9d55440c809722cb08d141747b2be9041"
+    },
+    {
+      "snapshot_date": "2026-11-06",
+      "prices": 58,
+      "stores": 4,
+      "compare_items": 22,
+      "published_date_after_valid_from": 0,
+      "expanded_rows": 232,
+      "price_file_sha256": "e087957d25021521a698dd6d115a90e9e149a49d09b679493e525536aed1aa2d",
+      "store_file_sha256": "fdbd3c870a65668babab0652b2df38f3507ae02d2850b5865361b857022a4bb4"
+    },
+    {
+      "snapshot_date": "2026-11-11",
+      "prices": 98,
+      "stores": 6,
+      "compare_items": 18,
+      "published_date_after_valid_from": 0,
+      "expanded_rows": 588,
+      "price_file_sha256": "c1afaef61277168ae6d01936509e77fa0b674b332578b0043502f7b802ad079b",
+      "store_file_sha256": "767bc2257564d2ddae460fad03e5c6b9d55440c809722cb08d141747b2be9041"
+    },
+    {
+      "snapshot_date": "2026-11-13",
+      "prices": 57,
+      "stores": 4,
+      "compare_items": 21,
+      "published_date_after_valid_from": 0,
+      "expanded_rows": 228,
+      "price_file_sha256": "32c0a2ba788f550e213b81cf77b09bd73adc6e6b84f0b91a48c86d90256fa5d9",
+      "store_file_sha256": "fdbd3c870a65668babab0652b2df38f3507ae02d2850b5865361b857022a4bb4"
+    },
+    {
+      "snapshot_date": "2026-11-27",
+      "prices": 78,
+      "stores": 5,
+      "compare_items": 30,
+      "published_date_after_valid_from": 0,
+      "expanded_rows": 252,
+      "price_file_sha256": "695deb5fa05cff840963a83628fbaa337f4c964b7142c13202407e20aaa3b70c",
+      "store_file_sha256": "8a77a85f6b870f59e8a50ab40f3fe17b3b041390cd34596928eba46a2e1248fc"
+    }
+  ]
+}
