@@ -3,6 +3,7 @@
  * Source records are advertisement observations, NOT independently confirmed checkout prices.
  * Public predictions are deliberately unsupported by this module.
  */
+import {currentSourceRows,latestSourceRows} from '../grocery/selection';
 export type PriceEvidence = {
  id:string;batch_id:string;snapshot_date:string;price_row_id:number;store_location_id:number;
  chain:string;flyer_id:string;store_number:string|null;address:string;city:string;state:string;zip:string;
@@ -10,6 +11,7 @@ export type PriceEvidence = {
  compare_unit:string|null;price_per_compare_unit:number|null;
  valid_from:string;valid_to:string;price_type:string;membership_required:string;
  match_note:string|null;source_url:string|null;palm_beach_county:'yes'|'no';
+ brand?:string|null;size?:string|null;deal_qty?:number|null;notes?:string|null;origin?:string|null;
 };
 export type Forecast = {model:'last_observation'|'rolling_mean'|'ewma';asOf:string;sampleSize:number;
  estimate:number|null;reason:string;evidenceDates:string[]};
@@ -93,8 +95,11 @@ export function profileEvidence(rows:PriceEvidence[],asOf:string){
   duplicateStoreGroupSnapshots:[...snapshotDuplicates.values()].filter(x=>x>1).length,
   medianOfferSpanDays:spans.length?median(sourceRows.filter(r=>validIso(r.valid_from)&&validIso(r.valid_to)).map(r=>daysBetween(r.valid_from,r.valid_to)+1)):null,
   sourceDomains:[...sourceHosts].map(([domain,count])=>({domain,count})).sort((a,b)=>b.count-a.count),
-  canEstimateVolatility:observationPairs.some(x=>x.size>=3),
-  canBacktest:observationPairs.some(x=>x.size>=4)
+  // Broad comparison groups and snapshot dates do not establish independent
+  // exact-product evidence or validate any predictive model.
+  canEstimateVolatility:false,
+  canBacktest:false,
+  modelValidationStatus:'not_validated' as const
  };
 }
 function median(xs:number[]):number|null{
@@ -127,9 +132,9 @@ function hash(x:string):number{
 }
 export function collectionQueue(rows:PriceEvidence[],asOf:string,seed='frontierminds-v1'):Priority[]{
  if(!validIso(asOf))throw Error('Invalid report date');
- const batches=[...new Set(rows.map(r=>r.snapshot_date))].sort(),last=batches.at(-1);
+ const latest=latestSourceRows(rows,asOf).filter(r=>r.palm_beach_county==='yes');
+ const last=latest.map(r=>r.snapshot_date).sort().at(-1);
  if(!last)return [];
- const latest=rows.filter(r=>r.snapshot_date===last&&r.palm_beach_county==='yes');
  const sourceGroups=new Map<string,PriceEvidence[]>();
  for(const r of latest){const k=key(r.chain,r.flyer_id);sourceGroups.set(k,[...(sourceGroups.get(k)||[]),r]);}
  const allPrices=new Map<string,number[]>();
@@ -142,7 +147,7 @@ export function collectionQueue(rows:PriceEvidence[],asOf:string,seed='frontierm
   const perRow=new Map(expanded.map(r=>[key(r.batch_id,r.price_row_id),r]));
   const unique=[...perRow.values()];
   const expiration=unique.map(r=>r.valid_to).sort()[0];
-  const age=Math.max(0,daysBetween(last,asOf));
+  const age=Math.max(0,...unique.map(r=>daysBetween(r.snapshot_date,asOf)));
   const expired=unique.filter(r=>r.valid_to<asOf).length;
   const soon=unique.filter(r=>r.valid_to>=asOf&&daysBetween(asOf,r.valid_to)<=2).length;
   const comparableRows=unique.filter(comparable);
@@ -184,9 +189,7 @@ export function optimizeVerifiedBasket(rows:PriceEvidence[],demand:BasketDemand[
   throw Error('Invalid basket');
  // Conservative: only simple single-unit, non-member, advertised promotions.
  // We cannot model "buy N" thresholds, stocks or actual shopping checkout.
- const latest=[...new Set(rows.map(x=>x.snapshot_date))].sort().at(-1);
- const current=rows.filter(r=>r.snapshot_date===latest&&comparable(r)&&r.palm_beach_county==='yes'&&
-  r.valid_from<=asOf&&r.valid_to>=asOf&&r.membership_required==='no'&&
+ const current=currentSourceRows(rows,asOf).filter(r=>comparable(r)&&r.membership_required==='no'&&
   Number(r.compare_qty)===1&&Number(r.price_per_compare_unit)>0);
  const locations=[...new Set(current.map(locationKey))].sort();
  const offerFor=(stores:string[],d:BasketDemand)=>{

@@ -2,17 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const Module=require('node:module');
-const ts=require('typescript');
-function transpile(rel){
- const file=path.join(__dirname,'..',rel);
- const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{
-  module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022
- }}).outputText;
- const mod=new Module(file,module);mod.filename=file;
- mod.paths=Module._nodeModulePaths(path.dirname(file));
- mod._compile(js,file);return mod.exports;
-}
+const transpile=require('./helpers/typescript.cjs');
 const {csvRows}=transpile('src/lib/grocery/csv.ts');
 const {profileEvidence,collectionQueue,modelBaseline,optimizeVerifiedBasket}=transpile('src/lib/market-intelligence/core.ts');
 const {runSyntheticExperiment,syntheticMarket}=transpile('src/lib/market-intelligence/experiment.ts');

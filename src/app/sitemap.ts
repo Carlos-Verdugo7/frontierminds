@@ -5,7 +5,7 @@ export const revalidate=300;
 const host='https://www.frontierminds.io';
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const source=await published();
- const paths=new Set<string>(['/','/comunidad','/comunidad/uscis','/comunidad/precios','/comunidad/precios/buscar','/comunidad/precios/archivo','/buscar','/search']);
+ const paths=new Set<string>(['/','/comunidad','/comunidad/uscis','/comunidad/precios','/comunidad/precios/inteligencia','/comunidad/precios/buscar','/comunidad/precios/archivo','/buscar','/search']);
  for(const x of guideIndex)paths.add(x.path.split('#')[0]);
  const publicOffers=defaultCounty(source.offers);
  for(const o of publicOffers){

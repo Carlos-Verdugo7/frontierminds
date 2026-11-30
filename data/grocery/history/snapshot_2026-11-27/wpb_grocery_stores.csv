@@ -1,0 +1,6 @@
+id,chain,flyer_id,store_number,address,city,state,zip,phone,hours_mon_sat,hours_sun,palm_beach_county
+15,Tapatia Supermarket,TAP,,3819 Westgate Ave.,West Palm Beach,FL,33409,,5:00 AM-9:30 PM,6:00 AM-9:00 PM,yes
+16,Tapatia Supermarket,TAP,,4601 Broadway,West Palm Beach,FL,33407,,5:00 AM-9:30 PM,6:00 AM-9:00 PM,yes
+17,Tapatia Supermarket,TAP,,2187 South Military Trail,West Palm Beach,FL,33415,,5:00 AM-9:30 PM,6:00 AM-9:00 PM,yes
+18,Tapatia Supermarket,TAP,,2980 Jog Rd.,Greenacres,FL,33467,,6:00 AM-9:00 PM,7:00 AM-8:00 PM,yes
+19,Tapatia Supermarket,TAP-JUP,,812 N Old Dixie Hwy.,Jupiter,FL,33458,(561) 250-6539,5:00 AM-9:30 PM,6:00 AM-9:00 PM,yes

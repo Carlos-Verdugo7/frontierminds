@@ -1,6 +1,7 @@
 # Market Intelligence Engine — Phase 1 research
 
-**Status: separate research branch; NOT merged or applied to production.**
+**Release scope: authenticated research dashboard, historical comparisons and partial-snapshot-safe current offers.**
+The five historical CSV batches are versioned under `data/grocery/history/`; deployment does not import or publish them.
 Incremental cloud spend target: **$0/month**, subject to existing Vercel/Supabase quotas.
 
 ## 1. Inspected architecture
@@ -77,7 +78,7 @@ For real experiments we need at least four independent chronological dates per p
 
 ## 5. Security and data boundaries
 
-The private research route /admin/grocery-prices/inteligencia reuses currentAdmin(), noindexes itself, fetches only published read-only records after checking authorization, and has no public writing API. Set MARKET_INTELLIGENCE_ENABLED=false to switch off the view. The public /comunidad/precios/inteligencia route is an educational guide without predictions. No grocery price, feedback, RLS, public URL, or source CSV is mutated.
+The private research route /admin/grocery-prices/inteligencia reuses currentAdmin(), noindexes itself, fetches only published read-only records after checking authorization, and has no public writing API. Set MARKET_INTELLIGENCE_ENABLED=false to switch off the view. The public /comunidad/precios/inteligencia route is an educational guide without predictions. The release changes public current-offer selection to retain the latest edition per chain, flyer and physical location, then checks validity in Florida time. The store directory, research queue and private basket helper follow the same source selection. Original November 25 CSV values, feedback, authentication and RLS are preserved.
 
 Optional SQL files in research/market-intelligence/proposed/ are **NOT EXECUTED**. They propose private research-run and flyer verification tables with RLS and admin-only reads, plus an optional research-only rollback. This first version does not require them.
 
@@ -87,13 +88,14 @@ From the repo root, with Node installed:
 
     npm ci
     node research/market-intelligence/run.cjs > market-profile.json
+    node research/market-intelligence/run.cjs --history > historical-profile.json
     node --test tests/market-intelligence.test.cjs
     npm test
     npm run lint
     npx tsc --noEmit
     npm run build
 
-The CLI uses only local CSV source files and synthetic fixtures. It fixes its report date to Nov 27, 2026 so runs can be compared. Generated output is not auto-uploaded or inserted into Supabase. It does not call the internet.
+The CLI uses only local CSV source files and synthetic fixtures. The default uses the original snapshot as of Nov 27; `--history` includes the five additional batches as of Nov 30, 2026. Dates are fixed for reproducibility. Generated output is not auto-uploaded or inserted into Supabase. It does not call the internet.
 
 ## 7. Incremental monthly costs
 
@@ -109,3 +111,39 @@ Cloud charges can increase if normal Vercel or Supabase quotas are exceeded. Thi
 ## 8. Next validated milestone
 
 Collect several future dated weekly snapshots via the existing manual CSV editor while logging which flyers were independently checked, time spent, matching decisions and missing items. Review these with real families and record aggregate, consent-respecting grocery demand. Only then calibrate probabilistic models, begin credible EVSI estimates or expose basket optimization publicly. Market signals from USDA or advertisements should be included only after access/terms and incremental predictive value have been verified.
+
+## Historical release (November 30, 2026)
+
+The original 482 price rows plus 390 additional rows form six dated batches,
+872 source rows and 4,310 expanded listings. These are repository fixture
+counts, not confirmation that the production database has imported the backfill.
+The 99 El Bodegon rows retain October 28 validity while the observation cutoff
+is October 30, matching the supplied publication claim. The original historical
+flyers have not been independently authenticated.
+
+The private historical report matches chain/flyer, original product description,
+brand, pack size, origin, comparable unit/quantity, purchase quantity, price type,
+membership, notes and match notes. It requires overlapping physical locations.
+It collapses store expansions and repeated copies of an edition, excludes
+contradictory prices and ambiguous same-date editions, and refuses future
+observations. It does not fill missing weeks or infer regular shelf prices.
+
+On the checked-in fixtures: **18 historical comparisons across 18 exact-match
+series: 6 decreases, 4 increases and 8 unchanged prices**. There are 286 usable
+comparable edition observations. Broad comparison groups in the coverage profile
+are not exact-product histories and must not be used to justify model readiness.
+The report is descriptive; the dashboard exposes no forecasts or savings claims.
+
+Current offers are selected independently by chain + flyer + normalized physical
+address/city/state/ZIP. CSV store IDs may change between batches. Within each
+included source/location, a newer dated snapshot replaces the entire older
+edition, so removed products are not resurrected. An unrelated partial backfill
+cannot remove another chain. Future snapshots are excluded before choosing an
+edition. The fixture calculation as of November 30 retains **1,645** existing
+active Palm Beach listings and adds **252** from November 27, for **1,897**;
+Bravo's supplied expired edition remains accessible in the directory and archive.
+
+Deploy code first. Import each matching CSV pair using its folder date and
+`replace_published=false`, verify source/store counts and then publish each draft.
+Never replace November 25. Exact CSV hashes are checked in the regression suite.
+No research SQL migration is needed or applied by this release.

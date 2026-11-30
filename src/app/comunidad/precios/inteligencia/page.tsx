@@ -33,8 +33,8 @@ export default function MarketEducation(){
   </details>
  </section>
  <section className={styles.section}><h2>Lo que todavía no sabemos</h2>
- <p>Una sola publicación semanal permite comparar ofertas de hoy, pero no conocer con fundamento la volatilidad histórica, la probabilidad de un descuento futuro ni el ahorro efectivamente logrado por una familia. Los modelos solo mejorarán al contrastar sus predicciones con nuevas observaciones.</p>
+ <p>Varias ediciones históricas permiten describir cambios en anuncios comparables. Por sí solas no permiten conocer la probabilidad de un descuento futuro ni el ahorro efectivamente logrado por una familia. Los modelos solo mejorarán al contrastar sus predicciones con nuevas observaciones.</p>
  <p>Los datos de anuncios nacionales o productos agrícolas pueden dar contexto; no reemplazan la verificación de precios en una sucursal.</p>
- <div className={styles.links}><Link href="/comunidad/precios">Volver a precios verificados en anuncios</Link><Link href="/comunidad/precios/buscar">Buscar alimentos</Link></div></section>
+ <div className={styles.links}><Link href="/comunidad/precios">Volver a precios anunciados</Link><Link href="/comunidad/precios/buscar">Buscar alimentos</Link></div></section>
  </div></main>;
 }
