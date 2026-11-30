@@ -19,6 +19,7 @@ const studyResources: GuideEntry[] = [
   ...Object.entries(courses).map(([id, course]) => ({ title: course.title + ' study desk', path: '/courses/' + id + '/study', area: id as CourseId, detail: 'Return to your lessons and review recent practice.', keywords: 'study desk progress resume repasar' })),
 ];
 const activities: GuideEntry[] = [
+  { title: 'Dream Act: H.Res. 1414 y H.R. 1589', path: '/comunidad/dream-act', area: 'comunidad', detail: 'Seguimiento de las firmas de la petición 25, proceso legislativo y fuentes oficiales en español.', keywords: 'DACA dreamers TPS DED ciudadanía residencia citizenship immigration discharge petition firmas 218 HR 1414 1589 H.Res. American Dream Promise Act', featured: true },
   { ...deductibleLab, area: 'exam-p', detail: deductibleLab.description, keywords: 'insurance loss simulation deductible payout actuarial ai model', featured: true },
   { ...responseLab, area: 'salesforce', detail: responseLab.description, keywords: 'AI model case customer service review evidence agent', featured: true },
   { ...medallionLab, area: 'data-engineering', detail: medallionLab.description, keywords: 'data engineering bronze silver gold medallion pipeline ingestion SQL Fivetran DuckDB dbt reporting AI', featured: true },
