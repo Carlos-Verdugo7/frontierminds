@@ -42,6 +42,8 @@ export default function UscisGuide() {
       </header>
       <aside role="note" className={styles.disclosure}><ShieldCheck size={22} aria-hidden="true"/><p><strong>FrontierMinds no es una página del gobierno ni está afiliada a USCIS.</strong> Esta guía es educativa y no ofrece asesoría legal ni seguimiento de expedientes. No solicitamos, comprobamos o almacenamos contraseñas, números de recibo o documentos.</p></aside>
 
+      <aside className={styles.disclosure}><FileText size={22} aria-hidden="true"/><div><strong>¿Buscas información sobre el Dream Act?</strong><p>Consulta el seguimiento de H.Res. 1414 y H.R. 1589, las firmas registradas y las etapas legislativas. <Link href="/comunidad/dream-act" className={styles.outbound}>Ver seguimiento legislativo <ArrowRight size={16} aria-hidden="true"/></Link></p></div></aside>
+
       <section id="aprender" className={styles.section}>
         <p className={styles.eyebrow}>01 / ESCOGE TU TAREA</p><h2>¿Qué quieres aprender hoy?</h2>
         <p className={styles.sectionIntro}>Elige una opción. Te mostraremos cada paso y un enlace directo a la herramienta oficial.</p>
