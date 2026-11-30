@@ -1,4 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
+import {site,storeUrl} from '@/lib/grocery/public-links';
 import {published,current,localDate,lastUpdated,comparable} from '@/lib/grocery/data';
 export const revalidate=300;
 export async function GET(req:NextRequest){
@@ -14,9 +15,9 @@ export async function GET(req:NextRequest){
   publisher:'FrontierMinds',area:county==='yes'?'Palm Beach County, FL':'South Florida',
   as_of:localDate(),last_updated:lastUpdated(data),count:data.length,
   comparable_count:data.filter(comparable).length,
-  comparison_definition:'Rows with compare_item are comparable by price_per_compare_unit; see match_note. Blank compare_item is not comparable.',
+  comparison_definition:'price_per_compare_unit is in USD per ONE compare_unit. Read size, compare_qty, advertised_price, notes and match_note for package size, promotion terms and product differences.',
   prices:data.map(o=>({
-   id:o.id,chain:o.chain,flyer_id:o.flyer_id,store_location_id:o.store_location_id,
+   id:o.id,chain:o.chain,flyer_id:o.flyer_id,snapshot_date:o.snapshot_date,source_page:site+storeUrl(o),notes:o.notes,store_location_id:o.store_location_id,
    store_number:o.store_number,address:o.address,city:o.city,state:o.state,zip:o.zip,
    palm_beach_county:o.palm_beach_county,
    valid_from:o.valid_from,valid_to:o.valid_to,department:o.department,

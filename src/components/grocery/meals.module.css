@@ -1,0 +1,42 @@
+.page {background:#f8f7f1;color:#1d3026;min-height:76vh}
+.wrap {max-width:1080px;margin:0 auto;padding:30px clamp(18px,5vw,64px) 64px}
+.crumb,.fine,.english,.card p,.locations p,.sources p {color:#48594d}
+.crumb {font-size:.84rem;margin-bottom:30px}
+.page a {text-decoration:underline;text-underline-offset:3px}
+.masthead {border-top:3px solid #294936;padding:24px 0 20px}
+.kicker,.store {font-size:.8rem;letter-spacing:.04em;font-weight:650}
+.masthead h1 {font-size:clamp(3.4rem,8vw,6rem);letter-spacing:-.065em;line-height:1.04;margin:.15em 0;font-weight:650}
+.masthead h1.mealTitle {font-size:clamp(2.2rem,5.5vw,4.2rem);max-width:18ch}
+.masthead p {max-width:65ch}
+.deck {font-size:clamp(1.3rem,2.6vw,1.75rem);margin-bottom:.4rem;font-weight:550}
+.english {margin:.2rem 0 .75rem}
+.filters {display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:17px;background:#e9eee1;border:1px solid #c2cbb9;border-radius:9px}
+.filters label {display:grid;gap:5px;flex:1 1 150px;font-size:.85rem;font-weight:600}
+.filters select,.filters input {width:100%;background:white;border:1px solid #8b9c8a;color:#1d3026;padding:9px;border-radius:5px;font-size:1rem}
+.filters button,.actions a,.actions button {border:1px solid #32583d;padding:10px 16px;border-radius:5px;cursor:pointer;font-weight:600;font-size:.93rem;background:#285139;color:white;text-decoration:none}
+.sectionTitle,.receipt h2,.locations h2,.sources h2 {font-size:1.35rem;letter-spacing:-.035em;font-weight:650}
+.sectionTitle {margin:27px 0 12px}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.card,.receipt {border:1px solid #ccd3c5;background:#fffef9;border-radius:8px;padding:20px}
+.card {display:flex;flex-direction:column;gap:9px;border-top:4px solid #54734e}
+.card h3 {font-weight:650;font-size:1.3rem;line-height:1.25}
+.card h3 a {text-decoration:none}
+.card h3 a:hover,.card h3 a:focus-visible {text-decoration:underline}
+.card .amount,.total strong:last-child {font-size:1.8rem;letter-spacing:-.04em;font-weight:700;color:#224b30}
+.card footer {display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #adb8a6;padding-top:12px;margin-top:auto;font-size:.85rem}
+.layout {display:grid;grid-template-columns:3fr 2fr;gap:clamp(16px,4vw,40px);align-items:start}
+.receipt ul,.locations ul,.sources ul {list-style:none;padding:0}
+.receipt li,.total {display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px dashed #bac4b4;padding:14px 0;font-variant-numeric:tabular-nums}
+.receipt li small {display:block;color:#536057;margin-top:3px}
+.total {border:0;align-items:center}
+.fine {font-size:.85rem}
+.locations li {margin:.65em 0}
+.locations p,.sources p {margin:.4em 0}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.actions button {background:transparent;color:#274834}
+.sources,.archive {margin-top:28px;border-top:1px solid #c0cab8;padding-top:16px}
+.sources a,.archive a,.locations a {color:#244a65}
+.archive summary {cursor:pointer}
+.notice {background:#f4e9cb;padding:14px;margin:0 0 20px}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.filters label{flex-basis:100%}}
+@media print {.actions,.filters,.crumb{display:none}.wrap{padding:0}.page,.receipt{background:white}.layout{display:block}.receipt,.locations li{break-inside:avoid}}

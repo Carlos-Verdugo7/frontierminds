@@ -14,7 +14,7 @@ export function offerSchema(o:Offer){
    addressRegion:o.state,postalCode:o.zip,addressCountry:'US'}},
   ...(comparable(o)?{priceSpecification:{'@type':'UnitPriceSpecification',
    price:Number(o.price_per_compare_unit),priceCurrency:'USD',
-   referenceQuantity:{'@type':'QuantitativeValue',value:Number(o.compare_qty||1),
+   referenceQuantity:{'@type':'QuantitativeValue',value:1,
     unitText:o.compare_unit}}}:{})
  };
 }

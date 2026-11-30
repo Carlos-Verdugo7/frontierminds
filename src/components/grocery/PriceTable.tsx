@@ -3,6 +3,7 @@ import {productNameEs,departmentNameEs} from '@/lib/grocery/i18n';
 import type {Offer} from '@/lib/grocery/data';
 import {fmt,money,storeUrl,itemUrl,unit,comparable,isWebSource,localDate} from '@/lib/grocery/data';
 import styles from './grocery.module.css';
+const normalizedPrice = new Intl.NumberFormat('es-US', {style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:4});
 export default function PriceTable({offers,showItem=true,showStore=true,comparison=false}:{
  offers:Offer[];showItem?:boolean;showStore?:boolean;comparison?:boolean
 }){
@@ -24,7 +25,7 @@ export default function PriceTable({offers,showItem=true,showStore=true,comparis
  {o.notes&&<small>{o.notes}</small>}
  {comparable(o)&&<small><strong>Diferencias:</strong> {o.match_note?.trim()||'Sin detalle adicional de marca, grado o tamaño.'}</small>}</td>
  {comparison&&<td className={styles.price}>
- {comparable(o)?<>{money(Number(o.price_per_compare_unit))}<small>por {o.compare_qty??1} {unit(o.compare_unit)}</small></>:'No comparable'}
+ {comparable(o)?<>{normalizedPrice.format(Number(o.price_per_compare_unit))}<small>por 1 {unit(o.compare_unit)}</small></>:'No comparable'}
  <small><strong>Diferencias:</strong> {o.match_note?.trim()||'No se especificaron diferencias de marca, grado o tamaño en los datos.'}</small>
  </td>}
  <td>{o.price_type}<small><strong>¿Membresía requerida?</strong> {o.membership_required}</small>

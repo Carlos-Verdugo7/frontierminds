@@ -1,6 +1,7 @@
 import 'server-only';
 import {currentSourceRows} from './selection';
 export {latestSourceRows,sourceLocationKey} from './selection';
+export {storeUrl} from './public-links';
 
 export interface GroceryOffer {
   id:string; batch_id:string; snapshot_date:string; last_updated:string; published_at:string;
@@ -119,6 +120,5 @@ export const weeks=(offers:Offer[])=>[...new Set(offers.map(x=>x.snapshot_date))
 export const money=(n:number)=>'$'+Number(n).toFixed(2);
 export const fmt=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('es-US',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 export const unit=(u:string|null)=>u||'unidad';
-export const storeUrl=(o:Offer)=>'/comunidad/precios/tiendas/'+encodeURIComponent(o.store_slug)+'/'+o.snapshot_date;
 export const itemUrl=(o:Offer)=>'/comunidad/precios/'+encodeURIComponent(o.item_slug);
 export const lastUpdated=(offers:Offer[])=>offers.length?new Date(Math.max(...offers.map(x=>Date.parse(x.last_updated)||0))).toLocaleString('es-US',{timeZone:'America/New_York'}):'sin precios publicados';
