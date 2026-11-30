@@ -123,6 +123,9 @@ export default function CommunityHub({ aiEnabled }: { aiEnabled: boolean }) {
         <Link href="/comunidad/uscis" className={styles.uscisPromo} aria-label="Abrir la guía gratis para aprender a usar USCIS">
           <span><ShieldCheck size={27} aria-hidden="true" /></span><div><strong>Aprende a usar USCIS en español</strong><p>Consulta el estatus, entiende los avisos y practica cómo usar las herramientas oficiales, sin compartir datos personales.</p></div><ArrowUpRight size={22} aria-hidden="true" />
         </Link>
+        <Link href="/comunidad/dream-act" className={styles.uscisPromo} aria-label="Consultar el seguimiento legislativo de H.Res. 1414 y H.R. 1589">
+          <span><ClipboardList size={27} aria-hidden="true" /></span><div><strong>Dream Act: firmas y camino legislativo</strong><p>Consulta el registro de firmas, qué propone el proyecto de residencia y los pasos pendientes. Fuentes oficiales y recursos en español.</p></div><ArrowUpRight size={22} aria-hidden="true" />
+        </Link>
         <div className={styles.topics} aria-label="Temas de ayuda">
           {communityGuides.map(item => {
             const Icon = icons[item.id];
